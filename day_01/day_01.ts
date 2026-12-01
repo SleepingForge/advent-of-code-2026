@@ -1,7 +1,7 @@
 import fs from "fs";
 
 const input = fs
-  .readFileSync(new URL("./input.txt", import.meta.url), "utf8")
+  .readFileSync(new URL("./input", import.meta.url))
   .toString()
   .split(/\r?\n/)
   .map(id => Number(id));
@@ -25,4 +25,8 @@ const idsByCount = Object.entries(idCount)
   }))
   .sort((a, b) => b.count - a.count);
 
+// Part 1
 console.log(idsByCount[0].id * idsByCount[1].id * idsByCount[2].id)
+
+// Part 2
+console.log(idsByCount[idsByCount.length - 1].id * idsByCount[idsByCount.length - 2].id * idsByCount[idsByCount.length - 3].id)
