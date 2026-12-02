@@ -15,15 +15,6 @@ var currentWaypointIndex = 0
 while (currentWaypointIndex < input.size) {
     val waypoint = input[currentWaypointIndex]
 
-    // Debug Output
-    // val cursorSpaces = step % path.size
-    // repeat(cursorSpaces) {
-    //     print(" ")
-    // }
-    // print("^")
-    // println("step: $step")
-    // println("")
-
     if (waypoint == path.getCircularIndex(step)) {
         currentWaypointIndex++
     }
