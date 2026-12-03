@@ -9,18 +9,21 @@ fun CharArray.getCircularIndex(index: Int): Char {
     return this[index % this.size]
 }
 
-var step = 0
-var currentWaypointIndex = 0
+fun partOne(input: CharArray): Int {
+    var step = 0
+    var currentWaypointIndex = 0
 
-while (currentWaypointIndex < input.size) {
-    val waypoint = input[currentWaypointIndex]
+    while (currentWaypointIndex < input.size) {
+        step++
+        val waypoint = input[currentWaypointIndex]
 
-    if (waypoint == path.getCircularIndex(step)) {
-        currentWaypointIndex++
+        if (waypoint == path.getCircularIndex(step)) {
+            currentWaypointIndex++
+        }
     }
-
-    step++
+    return step
 }
 step--
 
 println(step)
+println(partOne(input))
