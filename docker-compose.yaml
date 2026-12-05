@@ -1,0 +1,10 @@
+services:
+  web:
+    build: .
+    environment:
+      - ALLOW_OVERRIDE=true
+      - APACHE_DOCUMENT_ROOT=/var/www/html
+    ports:
+      - "8081:80"
+    volumes:
+      - ./day_03/:/var/www/html/
